@@ -32,3 +32,7 @@ PulseClick 需要读取实体鼠标的 `/dev/input/eventN`，并写入 `/dev/uin
 3. 点击 **全部停止** 或在窗口聚焦时按 **Esc**，可停止两键并取消待启动任务。
 
 **指针移入 Mini 会暂停连点，移出后恢复。移回主窗口不会暂停，操作前请先停止连点。**
+
+## 许可证
+
+PulseClick 采用 [MIT 许可证](LICENSE)。运行 `pulseclick --license` 可查看许可全文。第三方依赖遵循各自的许可证。

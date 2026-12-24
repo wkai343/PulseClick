@@ -2,6 +2,7 @@ set_xmakever("3.1.3")
 set_project("PulseClick")
 local version = "1.4.0"
 set_version(version)
+set_license("MIT")
 set_allowedplats("linux")
 set_languages("c++23")
 
@@ -31,6 +32,7 @@ target("pulseclick")
     add_defines('PULSE_VERSION="' .. version .. '"')
 
     local appid = "io.github.pulseclick.PulseClick"
+    add_installfiles("LICENSE", {prefixdir = "share/licenses/pulseclick"})
     add_installfiles("packaging/" .. appid .. ".desktop", {prefixdir = "share/applications"})
     add_installfiles("qml/icons/brand.svg", {
         prefixdir = "share/icons/hicolor/scalable/apps", filename = appid .. ".svg"

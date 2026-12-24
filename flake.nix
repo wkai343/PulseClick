@@ -39,6 +39,7 @@
             src = lib.fileset.toSource {
               root = ./.;
               fileset = lib.fileset.unions [
+                ./LICENSE
                 ./xmake.lua
                 ./xmake
                 ./src
@@ -94,7 +95,10 @@
               runHook postInstall
             '';
 
-            meta.mainProgram = "pulseclick";
+            meta = {
+              license = lib.licenses.mit;
+              mainProgram = "pulseclick";
+            };
           };
         }
       );

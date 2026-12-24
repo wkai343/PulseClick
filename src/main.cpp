@@ -4,6 +4,7 @@
 #include <QDBusInterface>
 #include <QDBusMessage>
 #include <QDBusReply>
+#include <QFile>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -108,6 +109,15 @@ auto main(int argc, char *argv[]) -> int
     const QString arg = argc == 2 ? QString::fromLocal8Bit(argv[1]) : QString{};
     if (argc > 1 && arg != "--mini") {
         QCoreApplication app(argc, argv);
+        if (arg == "--license") {
+            QFile license(":/install/LICENSE");
+            if (!license.open(QIODevice::ReadOnly)) {
+                QTextStream(stderr) << "无法读取内置许可证。" << Qt::endl;
+                return 1;
+            }
+            QTextStream(stdout) << license.readAll();
+            return 0;
+        }
         const bool uninstall = arg == "--uninstall" || arg == "--uninstall-user";
         if (uninstall || arg == "--install" || arg == "--install-user") {
             const auto result = uninstall ? uninstallFromCommandLine() : pulse::installForUser();
@@ -152,6 +162,7 @@ auto main(int argc, char *argv[]) -> int
         QTextStream(stdout) << "PulseClick " << app.applicationVersion() << '\n'
                             << "  pulseclick           打开控制窗口\n"
                             << "  pulseclick --mini    打开迷你悬浮窗\n"
+                            << "  pulseclick --license 显示 MIT 许可证全文\n"
                             << "  pulseclick --install, --install-user  为当前用户安装或更新程序、菜单和图标\n"
                             << "  pulseclick --uninstall, --uninstall-user  卸载程序、菜单和图标，清除全局快捷键，保留预设\n"
                             << "  pulseclick --check-shortcuts  检查系统全局快捷键接口\n"
