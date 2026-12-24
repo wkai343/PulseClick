@@ -33,3 +33,16 @@ nix run .#package -- local
 本机需要[构建与测试依赖](../README.md#xmake)、`pkg-config`、Wayland 开发包和对应的打包工具。Fedora 使用 `rpm-build` 和 `cpio`，Arch Linux 使用 `base-devel`。依赖清单见 [Containerfile](../packaging/Containerfile)。
 
 脚本在临时目录中构建，运行完整测试后打包，再解包校验程序版本、许可证、菜单项和图标。生成的包未签名。安装包不会更改输入设备权限，首次使用前可运行 `pulseclick --check` [检查设备](../README.md#设备与权限)。
+
+## 发布到 GitHub Releases
+
+先确认要发布的提交包含[发布工作流](../.github/workflows/release.yml)，并且 `xmake.lua` 中的版本号正确。在该提交上创建并推送标签，将下面的 `X.Y.Z` 换成实际版本号。
+
+```bash
+git tag vX.Y.Z
+git push origin refs/tags/vX.Y.Z
+```
+
+推送 `vX.Y.Z` 标签后，GitHub Actions 会核对版本号，并行构建和测试 Fedora 与 Arch Linux 的 x86_64 安装包。两个包都通过检查后，工作流会创建 Release，自动生成发布说明，附上两个安装包和 `SHA256SUMS`。版本不符、测试失败或缺少任一安装包时，工作流会停止发布。
+
+下载三个文件后，在同一目录运行 `sha256sum -c SHA256SUMS` 可校验安装包。
