@@ -1,0 +1,41 @@
+ARG BASE
+FROM ${BASE} AS builder
+
+RUN set -eu; . /etc/os-release; \
+    case "$ID" in \
+        fedora) \
+            dnf -y --setopt=install_weak_deps=False install \
+                gcc-c++ make clang llvm kernel-headers pkgconf-pkg-config \
+                rpm-build patchelf cpio diffutils desktop-file-utils dbus-daemon \
+                google-noto-sans-cjk-vf-fonts qt6-qtbase-devel qt6-qtdeclarative-devel \
+                qt6-qtwayland qt6-qtsvg wayland-devel; \
+            dnf clean all ;; \
+        arch) \
+            pacman -Sy --needed --noconfirm archlinux-keyring; \
+            pacman -Su --needed --noconfirm base-devel clang llvm patchelf \
+                desktop-file-utils dbus noto-fonts-cjk qt6-base qt6-declarative \
+                qt6-wayland qt6-svg wayland; \
+            pacman -Scc --noconfirm ;; \
+        *) exit 1 ;; \
+    esac; \
+    useradd -m builder
+
+USER builder
+WORKDIR /home/builder
+ENV HOME=/home/builder LANG=C.UTF-8 PATH=/home/builder/.local/bin:${PATH}
+ARG JOBS=4
+# Build the pinned release against the target distro's libc.
+RUN set -eu; \
+    curl -fsSL --retry 3 -o xmake.tar.gz https://github.com/xmake-io/xmake/releases/download/v3.1.3/xmake-v3.1.3.tar.gz; \
+    echo 'b995cc16378bc826661537e1caed2d5b9c25d10581370e80086670b85d6b71ed  xmake.tar.gz' | sha256sum -c -; \
+    tar -xzf xmake.tar.gz; \
+    cd xmake-3.1.3; \
+    ./configure --prefix="$HOME/.local"; \
+    make -j "$JOBS"; \
+    make install
+
+COPY --chown=builder:builder . .
+RUN ./packaging/package.sh local
+
+FROM scratch
+COPY --from=builder /home/builder/build/packages/ /

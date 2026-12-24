@@ -44,7 +44,8 @@
                 ./xmake
                 ./src
                 ./qml
-                ./packaging
+                ./packaging/install.qrc
+                ./packaging/io.github.pulseclick.PulseClick.desktop
                 ./tests
               ];
             };
@@ -99,6 +100,28 @@
               license = lib.licenses.mit;
               mainProgram = "pulseclick";
             };
+          };
+        }
+      );
+
+      apps = forLinux (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          tools = lib.makeBinPath [
+            pkgs.xmake
+            pkgs.patchelf
+            pkgs.desktop-file-utils
+          ];
+        in
+        {
+          package = {
+            type = "app";
+            program = toString (pkgs.writeShellScript "pulseclick-package" ''
+              export PATH="${tools}:$PATH"
+              exec ${pkgs.bash}/bin/bash ${self}/packaging/package.sh "$@"
+            '');
+            meta.description = "Build native PulseClick distribution packages";
           };
         }
       );

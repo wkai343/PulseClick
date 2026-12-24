@@ -1,0 +1,18 @@
+pkgname=pulseclick
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='Wayland autoclicker with independent left and right mouse buttons'
+arch=('x86_64' 'aarch64')
+url='https://github.com/wkai343/PulseClick'
+license=('MIT')
+depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-declarative' 'qt6-wayland' 'qt6-svg' 'wayland')
+optdepends=('xdg-desktop-portal: global shortcuts'
+            'layer-shell-qt: Mini window placement'
+            'noto-fonts-cjk: CJK glyphs')
+options=('!debug')
+source=('payload.tar')
+sha256sums=('@SHA256@')
+
+package() {
+    cp -a usr "$pkgdir/"
+}

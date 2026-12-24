@@ -6,9 +6,13 @@
 
 ## 安装与运行
 
+### 发行版安装包
+
+Fedora 和 Arch Linux 用户可按[打包指南](docs/packaging.md)构建安装包。安装、升级和卸载都用系统包管理器，无需再运行 `pulseclick --install`。
+
 ### Xmake
 
-构建需要 Xmake 3.1.3+、支持 C++23 模块的 Clang、`clang-scan-deps`、`llvm-ar`、Linux 输入设备头文件和 Qt 6.4+ 开发包（Qt Base、Qt Declarative）。运行时还需 Qt Wayland 和 Qt SVG。
+构建需要 Xmake 3.1.3+、支持 C++23 模块的 Clang、`clang-scan-deps`、`llvm-ar`、Linux 输入设备头文件和 Qt 6 开发包（Qt Base、Qt Declarative）。运行时还需 Qt Wayland 和 Qt SVG。
 
 ```bash
 xmake
