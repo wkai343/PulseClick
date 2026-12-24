@@ -24,6 +24,7 @@
 #include <QSystemTrayIcon>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QtQuickTest/quicktest.h>
 #include <atomic>
 #include <fcntl.h>
 #include <linux/input.h>
@@ -70,6 +71,7 @@ class TestUi final : public QObject {
     {
         if (!panel)
             panel = window;
+        QVERIFY2(QQuickTest::qWaitForPolish(panel), qPrintable(name));
         auto *target = item(name, panel->contentItem());
         QVERIFY2(target, qPrintable(name));
         QVERIFY(target->isVisible());
@@ -441,6 +443,11 @@ private slots:
     auto windowLayout() -> void
     {
         const auto original = window->size();
+        const auto restore = qScopeGuard([&] {
+            controller->stop();
+            window->resize(original);
+            defaults();
+        });
         auto *page = item("page");
         auto *preset = item("presetPicker");
         auto *start = item("runLeft");
@@ -458,12 +465,13 @@ private slots:
         window->resize(1012, 1102);
         for (bool boost : {false, true}) {
             controller->current()->setMultiply(boost);
+            // Qt Quick lays out the slider on a later frame after a mode change.
+            QTRY_COMPARE(bounds(rate).top() > bounds(input).bottom(), !boost);
             capture(boost ? "tall-boost" : "tall-fixed");
             QVERIFY(!page->property("interactive").toBool());
             for (auto margin : {bounds(preset).top(), bounds(start).left(),
                                 window->width() - bounds(stop).right(), window->height() - bounds(hint).bottom()})
                 QVERIFY(margin > 0 && margin < 64);
-            QCOMPARE(bounds(rate).top() > bounds(input).bottom(), !boost);
             QVERIFY(bounds(rate).bottom() < bounds(jitter).top());
             QVERIFY(bounds(jitter).bottom() < bounds(start).top());
         }
@@ -482,11 +490,11 @@ private slots:
         QTRY_VERIFY(bounds(stop).right() < window->width());
         for (bool boost : {false, true}) {
             choose(boost ? "mode1" : "mode0");
-            capture(boost ? "min-boost" : "min-fixed");
             QCOMPARE(controller->current()->multiply(), boost);
+            QTRY_COMPARE(bounds(rate).top() > bounds(input).bottom(), !boost);
+            capture(boost ? "min-boost" : "min-fixed");
             QVERIFY(!page->property("interactive").toBool());
             QVERIFY(!canvas->isVisible());
-            QCOMPARE(bounds(rate).top() > bounds(input).bottom(), !boost);
             QCOMPARE(limit->isVisible(), boost);
             for (auto *target : {preset, readout, rate, jitter, start, right, stop, hint}) {
                 QVERIFY(target->isVisible());
@@ -517,7 +525,6 @@ private slots:
         }
         QTRY_VERIFY(canvas->isVisible());
         QTRY_COMPARE(page->property("contentY").toReal(), 0);
-        defaults();
     }
 
     auto controls() -> void

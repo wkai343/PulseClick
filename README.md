@@ -18,7 +18,7 @@ Fedora 和 Arch Linux 用户可按[打包指南](docs/packaging.md)构建安装�
 xmake
 xmake run pulseclick            # 直接运行
 xmake run pulseclick --install  # 为当前用户安装或更新
-xmake test --output-on-failure  # 运行完整测试，需 Qt Test 和 dbus-run-session
+xmake test --output-on-failure  # 完整测试需 Qt Test、Qt Quick Test 和 dbus-run-session
 ```
 
 安装后可从应用菜单打开 **PulseClick**，或运行 `pulseclick --mini` 直接打开 Mini 悬浮窗。

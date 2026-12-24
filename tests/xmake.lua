@@ -26,7 +26,7 @@ target("test_ui")
     set_default(false)
     add_rules("qt.quickapp")
     add_deps("pulseui")
-    add_frameworks("QtTest", "QtNetwork")
+    add_frameworks("QtTest", "QtQuickTest", "QtNetwork")
     add_files("support/simulation.cppm", "support/fakedevices.cpp", "support/fakeportal.cppm")
     add_files("test_ui.cpp", {rules = "pulse.moc"})
     add_tests("default", {runenvs = {
