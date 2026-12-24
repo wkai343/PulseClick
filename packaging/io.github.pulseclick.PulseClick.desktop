@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=PulseClick
+Comment=Linux autoclicker with independent left and right mouse buttons
+Comment[zh_CN]=支持左右键独立连点和点击倍增的 Wayland 连点器
+Icon=io.github.pulseclick.PulseClick
+Exec=pulseclick
+Terminal=false
+Categories=Utility;Qt;
+Actions=Mini;
+
+[Desktop Action Mini]
+Name=Open Mini
+Name[zh_CN]=打开迷你悬浮窗
+Exec=pulseclick --mini

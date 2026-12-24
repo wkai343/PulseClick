@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/install">
+    <file>io.github.pulseclick.PulseClick.desktop</file>
+  </qresource>
+</RCC>

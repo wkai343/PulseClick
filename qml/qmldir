@@ -1,0 +1,11 @@
+module PulseClick
+Main 1.0 Main.qml
+Mini 1.0 Mini.qml
+singleton Style 1.0 Style.qml
+Choice 1.0 components/Choice.qml
+Parameter 1.0 components/Parameter.qml
+Rhythm 1.0 components/Rhythm.qml
+RunButton 1.0 components/RunButton.qml
+Help 1.0 dialogs/Help.qml
+PresetDialog 1.0 dialogs/PresetDialog.qml
+ShortcutDialog 1.0 dialogs/ShortcutDialog.qml

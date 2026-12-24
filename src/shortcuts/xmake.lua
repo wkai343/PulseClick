@@ -1,0 +1,7 @@
+target("pulseshortcuts")
+    set_default(false)
+    add_rules("qt.static")
+    add_frameworks("QtGui", "QtQml", "QtDBus", {public = true})
+    add_files("portal.cppm", "hotkeys.cppm", {public = true, rules = "pulse.moc"})
+    add_files("portal.cpp", "hotkeys.cpp")
+target_end()

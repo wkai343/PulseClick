@@ -1,0 +1,6 @@
+/build*/
+/.xmake/
+/pulseclick
+/result
+/result-*
+*.user
